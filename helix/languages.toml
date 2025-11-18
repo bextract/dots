@@ -1,0 +1,51 @@
+#Astro
+[language-server.astro-ls]
+command = "astro-ls"
+args = ["--stdio"]
+config = {typescript = {tsdk = "/usr/lib/node_modules/typescript/lib/"}, environment = "node"}
+
+#Astro
+[[language]]
+name = "astro"
+auto-format = true
+language-servers = [ "astro-ls" ]
+
+#Rust
+[language-server.rust-analyzer.config.check]
+command = "clippy"
+features = "all"
+
+
+#Devicetree
+[[language]]
+name = "devicetree"
+language-servers = ["devicetree_ls"]
+
+[language-server.devicetree_ls]
+command = "devicetree-language-server"
+args = ["--stdio"]
+roots = ".git"
+file-types = ["dts", "dtsi"]
+config = { devicetree = { cwd = "/home/bex/zephyrproject/", defaultIncludePaths = ["./zephyr/dts","./zephyr/dts/arm","./zephyr/dts/arm64","./zephyr/dts/riscv","./zephyr/dts/common","./zephyr/dts/vendor","./zephyr/include","./zephyr/dts/xtensa"], defaultBindingType = "Zephyr", defaultZephyrBindings = ["./zephyr/dts/bindings"], contexts = [] } }
+
+
+
+[[grammar]]
+name = "kconfig"
+source = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig", rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881"}
+
+
+#Devicetree
+[[language]]
+name = "kconfig"
+language-servers = ["kconfig_ls"]
+scope = "source.conf, source.config"
+file-types = ["conf", "config"]
+grammar = "kconfig"
+
+[language-server.kconfig_ls]
+command = "kconfiglsp"
+args = ["--log"]
+roots = ".git"
+file-types = ["conf", "config"]
+
